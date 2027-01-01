@@ -17,14 +17,14 @@ const anchors = ['proj-scraper-engine', 'proj-vector-taxonomy', 'proj-text-image
 for (const page of ['index.html', 'projects.html']) {
   const html = read(page);
   const cards = [...html.matchAll(/<article\b[^>]*class="project-card[^>]*>[\s\S]*?<\/article>/g)].map(m => m[0]);
-  test(`${page}: 11 unique projects, 6 featured, correct discipline counts`, () => {
-    assert.equal(cards.length, 11);
+  test(`${page}: 12 unique projects, 6 featured, correct discipline counts`, () => {
+    assert.equal(cards.length, 12);
     assert.equal(cards.filter(c => c.includes('data-featured="true"')).length, 6);
     const keys = cards.map(c => c.match(/data-project="([^"]+)"/)[1]);
     assert.deepEqual(keys.slice(0, 2), ['rca-engine', canonical]);
-    assert.equal(new Set(keys).size, 11);
+    assert.equal(new Set(keys).size, 12);
     keys.forEach(key => assert.ok(studies[key], key));
-    for (const [category, expected] of [['ai', 7], ['security', 8], ['overlap', 4]]) {
+    for (const [category, expected] of [['ai', 7], ['security', 9], ['overlap', 4]]) {
       assert.equal(cards.filter(c => c.includes(`data-category="${category}"`) || (category !== 'overlap' && c.includes('data-category="overlap"'))).length, expected);
     }
   });
@@ -54,7 +54,7 @@ for (const page of ['index.html', 'projects.html']) {
 }
 
 test('one canonical case study with legacy JavaScript and URL aliases', () => {
-  assert.equal(Object.keys(studies).length, 11);
+  assert.equal(Object.keys(studies).length, 12);
   for (const key of ['scraping-engine', 'category-mapper', 'text-image-insights', 'chatbot-rag', ...anchors, `proj-${canonical}`]) {
     assert.equal(vm.runInContext(`resolveProjectId(${JSON.stringify(key)})`, context), canonical);
     assert.equal(studies[key], undefined);
@@ -77,5 +77,27 @@ test('diagrams, monthly storage, ownership and RCA evidence boundaries are expli
       if (!shot.isPlaceholder) assert.ok(existsSync(resolve(root, shot.src)), shot.src);
     }
     if (data.diagram) assert.ok(existsSync(resolve(root, data.diagram.source)));
+  }
+});
+
+test('lab periods, repository destinations and separate benign demo are consistent', () => {
+  const prefix = 'https://github.com/devanshukranjan/AI-Cybersecurity-Portfolio/tree/main/';
+  for (const study of Object.values(studies)) {
+    assert.match(study.period, /20[0-9]{2}/);
+    if (study.github?.startsWith(prefix)) {
+      assert.ok(existsSync(resolve(root, study.github.slice(prefix.length), 'README.md')), study.github);
+    }
+  }
+  assert.equal(studies['osint-missing-person'].period, 'Jun – Jul 2026');
+  const lab = studies['malware-analysis'];
+  assert.equal(lab.period, 'Jul – Aug 2025');
+  assert.ok(existsSync(resolve(root, lab.report)));
+  assert.equal(lab.screenshots.length, 2);
+  lab.screenshots.forEach(shot => assert.match(shot.title, /benign demo/i));
+  for (const page of ['index.html', 'projects.html']) {
+    const html = read(page);
+    for (const [, path] of html.matchAll(/href="https:\/\/github.com\/devanshukranjan\/AI-Cybersecurity-Portfolio\/tree\/main\/([^"]+)"/g)) {
+      assert.ok(existsSync(resolve(root, path)), path);
+    }
   }
 });

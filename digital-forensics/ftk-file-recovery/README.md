@@ -1,5 +1,7 @@
 # File Recovery & Evidence Analysis using FTK Imager
 
+**Project period:** January–February 2025
+
 ## Category
 
 Digital Forensics & Incident Response

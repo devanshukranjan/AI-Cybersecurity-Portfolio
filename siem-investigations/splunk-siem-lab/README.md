@@ -1,5 +1,7 @@
 # Splunk SIEM Lab - Real Attack Detection
 
+**Project period:** April–May 2026
+
 ## Objective
 
 Build a functional SIEM environment using Splunk Enterprise, Splunk Universal Forwarder, an Ubuntu Apache web server, and a Kali Linux attacker VM. The lab simulates SSH brute-force activity and web directory scanning, forwards logs into Splunk, and uses SPL searches, alerts, and dashboards to detect suspicious behavior.

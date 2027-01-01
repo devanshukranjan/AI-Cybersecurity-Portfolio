@@ -1,5 +1,7 @@
 # Disk Image Forensic Investigation using Autopsy
 
+**Project period:** January–February 2025
+
 ## Category
 
 Digital Forensics & Incident Response
