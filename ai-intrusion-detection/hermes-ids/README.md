@@ -1,5 +1,7 @@
 # Hermes — Autonomous AI-Based Threat Detection & Threat Elimination Engine
 
+**Project period:** May–June 2025
+
 Hermes is a dual-tier autonomous intrusion detection and incident elimination engine engineered to detect, classify, and eliminate ransomware and novel zero-day threats in real time. 
 
 The system moves beyond notebook-only toy benchmarks by combining **multi-dataset engineering**, a **Tab2Image 2D CNN spatial feature projection**, an **unsupervised Deep Autoencoder anomaly override**, a **high-precision ensemble consensus engine (98.6% accuracy, 1.4% FPR)**, and an **interactive Tkinter SOC console** that executes automated host quarantine and IP firewall isolation.

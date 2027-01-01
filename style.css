@@ -918,6 +918,13 @@ section {
   background: rgba(111, 211, 255, 0.15);
 }
 
+.project-period {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
 .project-title {
   font-family: var(--font-heading);
   font-size: 1.35rem;

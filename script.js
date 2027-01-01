@@ -211,10 +211,11 @@ function initModeSwitcher() {
 }
 
 /* ==========================================================================
-   3. COMPREHENSIVE PROJECT CASE STUDIES DATA STORE (11 PROJECTS)
+   3. COMPREHENSIVE PROJECT CASE STUDIES DATA STORE (12 PROJECTS)
    ========================================================================== */
 const PROJECT_CASE_STUDIES = {
   'marketplace-category-intelligence': {
+    period: 'Sep 2025 – Present',
     status: 'Production Ready',
     title: 'Multimodal Marketplace Category Intelligence Platform',
     category: 'Integrated GenAI / Data Engineering Platform',
@@ -307,6 +308,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
     reportLabel: 'Internal production system'
   },
   'mtech-dissertation': {
+    period: 'Aug 2025 – May 2026',
     title: 'Privacy-Preserving Federated Sequential Recommendation',
     category: 'M.Tech Research Thesis',
     categoryBadgeClass: 'badge-overlap',
@@ -369,6 +371,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'hermes-ids': {
+    period: 'May – Jun 2025',
     title: 'Hermes — Autonomous AI-Based Threat Detection & Elimination Engine',
     category: 'AI Security & Autonomous Response',
     categoryBadgeClass: 'badge-overlap',
@@ -456,6 +459,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'bot-iot-ga-ids': {
+    period: 'Mar – Apr 2025',
     title: 'IoT Intrusion Detection System using Genetic Algorithm Feature Selection on Bot-IoT Dataset',
     category: 'Heuristic Optimization & IDS',
     categoryBadgeClass: 'badge-overlap',
@@ -526,6 +530,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'rca-engine': {
+    period: 'Role: Jul 2026 – Present',
     status: 'Completed',
     title: 'Evidence-Grounded LangGraph Root Cause Analysis Investigator',
     category: 'Production Agentic AI Diagnostic Engine',
@@ -621,6 +626,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
 
 
   'multimodal-aplus': {
+    period: 'Role: Jul 2026 – Present',
     title: 'Multimodal A+ Content Competitive Intelligence & Synthesis Engine',
     category: 'Multimodal GenAI',
     categoryBadgeClass: 'badge-ai',
@@ -683,6 +689,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
 
 
   'aegis-agent': {
+    period: 'Blueprint: Oct 2026 – Present',
     title: 'AegisAgent: Enterprise AI Security & Guardrailed RAG Agent',
     category: 'AI Security & Guardrailed Agent',
     categoryBadgeClass: 'badge-ai',
@@ -750,6 +757,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'splunk-siem-lab': {
+    period: 'Apr – May 2026',
     title: 'Splunk SIEM Lab — Multi-Stage Attack Detection & Security Operations Monitoring',
     category: 'SIEM • SOC Monitoring',
     categoryBadgeClass: 'badge-security',
@@ -859,6 +867,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'dos-attack-simulation': {
+    period: 'Jan – Feb 2025',
     title: 'DoS Attack Simulation & Protocol Traffic Forensics on Metasploitable 2',
     category: 'Network Protocol Analysis',
     categoryBadgeClass: 'badge-security',
@@ -955,6 +964,7 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
   },
 
   'autopsy-disk-investigation': {
+    period: 'Jan – Feb 2025',
     title: 'Disk Image Forensic Investigation using Autopsy & FTK Imager',
     category: 'Digital Forensics (DFIR)',
     categoryBadgeClass: 'badge-security',
@@ -1054,7 +1064,39 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
     pdfLabel: 'Download Forensic PDF Report'
   },
 
+  'malware-analysis': {
+    title: 'Malware Analysis: Static Inspection and Runtime Behavior',
+    period: 'Jul – Aug 2025',
+    category: 'Malware Analysis',
+    categoryBadgeClass: 'badge-security',
+    provenance: 'Virtual Lab • Binary Analysis',
+    provenanceBadgeClass: 'badge-personal',
+    status: 'Lab record',
+    summary: 'Compared file characteristics with runtime behavior in a virtual lab. The original sample is unidentified. The screenshots below come from a separate benign demonstration recorded in January 2027.',
+    objective: 'Can a filename embedded in a binary establish that the program actually wrote the file? Test that inference with two runs of the same benign executable.',
+    pipeline: [
+      { step: '01', title: 'Inspect LabMarker.exe', icon: 'fa-file-code', type: 'Benign demo • Static analysis', desc: 'Read the PE header and compute the SHA-256 digest. The UTF-16LE string marker.txt appears at byte offset 1506 in this build.', chips: ['PE32', '3 sections', '4,096 bytes'] },
+      { step: '02', title: 'Compare two runs', icon: 'fa-code-compare', type: 'Benign demo • Dynamic analysis', desc: 'Run the same build with control and write arguments in separate empty directories. Record process IDs, exit codes and directory contents before and after each run.', chips: ['Control', 'Write', 'Same SHA-256'] },
+      { step: '03', title: 'Check the hypothesis', icon: 'fa-file-circle-check', type: 'Benign demo • Interpretation', desc: 'Both processes exited successfully. Only the write run produced marker.txt. Neither the string nor the exit code establishes file creation on its own.', chips: ['Directory comparison', 'File contents'] }
+    ],
+    screenshots: [
+      { src: 'malware-analysis/static-dynamic-binary-analysis/screenshots/01-static-inspection.png', title: 'Benign demo: static inspection', caption: 'LabMarker.exe file identity, PE header and embedded filename.' },
+      { src: 'malware-analysis/static-dynamic-binary-analysis/screenshots/02-runtime-comparison.png', title: 'Benign demo: runtime comparison', caption: 'Control and write runs of LabMarker.exe in separate directories.' }
+    ],
+    findings: [
+      'The benign control run left its directory empty. The write run created marker.txt, even though the executable hash and exit codes matched.',
+      'The original 2025 record has no attached sample hash or runtime captures. No malware family or indicator of compromise is attributed to it.'
+    ],
+    learned: 'A static clue suggests a question to test. Runtime evidence supports a conclusion only for the conditions actually observed.',
+    tools: ['Virtual lab', 'Demo: Node.js', 'Demo: .NET Framework'],
+    skills: ['Static analysis', 'Dynamic analysis', 'Evidence correlation'],
+    github: 'https://github.com/devanshukranjan/AI-Cybersecurity-Portfolio/tree/main/malware-analysis/static-dynamic-binary-analysis',
+    githubLabel: 'Lab notes and demo source',
+    report: 'malware-analysis/static-dynamic-binary-analysis/demo/report.html',
+    reportLabel: 'Benign demo results'
+  },
   'osint-missing-person': {
+    period: 'Jun – Jul 2026',
     title: 'OSINT Investigation: Missing Person Geolocation & Entity Resolution',
     category: 'OSINT • Geospatial Recon',
     categoryBadgeClass: 'badge-security',
@@ -1118,8 +1160,8 @@ ONLINE: Seller asks MSC IQ → Category Mapper (pgvector) → /api/v1/insights +
     learned: 'Real-world OSINT is about creating an unbroken chain of corroboration: never trusting an unverified narrative, using EXIF for temporal ground truth, and pivoting on unique artifacts to uncover high-confidence intelligence.',
     tools: ['Google Images', 'exifmeta', 'Facebook SOCMINT', 'Public Registries', 'Geographic Mapping'],
     skills: ['OSINT Tradecraft', 'EXIF Metadata Analysis', 'GEOINT Geolocation', 'SOCMINT', 'Entity Resolution', 'Timeline Reconstruction'],
-    github: 'https://tryhackme.com/room/missingperson',
-    githubLabel: 'TryHackMe Challenge Room',
+    github: 'https://github.com/devanshukranjan/AI-Cybersecurity-Portfolio/tree/main/osint/missing-person-geolocation',
+    githubLabel: 'OSINT lab on GitHub',
     report: 'https://tryhackme.com/room/missingperson',
     reportLabel: 'TryHackMe Room Link'
   }
@@ -1434,6 +1476,12 @@ function initProjectCaseStudySystem() {
       { label: 'TIMELINE INTEGRITY', val: 'MACB', desc: 'Cryptographic MD5/SHA256 verification' },
       { label: 'AUDIT REPORT', val: 'Court-Ready', desc: 'Chain-of-custody documentation' }
     ],
+    'malware-analysis': [
+      { label: 'ORIGINAL LAB', val: '2025', desc: 'Static and dynamic analysis' },
+      { label: 'DEMO BINARY', val: 'Benign', desc: 'LabMarker.exe • January 2027' },
+      { label: 'DEMO RUNS', val: '2', desc: 'Same build, different arguments' },
+      { label: 'FILE CREATED', val: '1 of 2', desc: 'Only in the write run' }
+    ],
     'osint-missing-person': [
       { label: 'INTELLIGENCE METHOD', val: 'OSINT', desc: 'Open-source footprint triangulation' },
       { label: 'PUBLIC RECORD CHECKS', val: '15+ Sources', desc: 'Social graph & metadata extraction' },
@@ -1476,7 +1524,7 @@ function initProjectCaseStudySystem() {
 
     const provBadge = document.getElementById('caseStudyProvenanceBadge');
     if (provBadge) {
-      provBadge.textContent = data.provenance || 'Applied System';
+      provBadge.textContent = [data.provenance, data.period].filter(Boolean).join(' • ');
     }
 
     const statusBadge = document.getElementById('caseStudyStatusBadge');
@@ -1845,6 +1893,13 @@ function initProjectCaseStudySystem() {
 
   // Wire Card Click handlers
   projectCards.forEach(card => {
+    const period = PROJECT_CASE_STUDIES[card.dataset.project]?.period;
+    if (period) {
+      const date = document.createElement('span');
+      date.className = 'project-period';
+      date.textContent = period;
+      card.querySelector('.project-title').before(date);
+    }
     card.tabIndex = 0;
     card.setAttribute('aria-label', 'Open case study: ' + card.querySelector('.project-title').textContent.trim());
     card.addEventListener('keydown', event => {
@@ -2330,6 +2385,7 @@ function initProjectsPageFiltersLegacy() {
     'Packet Forensics': ['all', 'security', 'overlap'],
     'DFIR': ['all', 'security'],
     'OSINT': ['all', 'security'],
+    'Malware Analysis': ['all', 'security'],
     'Heuristic Search (GA)': ['all', 'overlap'],
     'Adversarial AI': ['all', 'overlap']
   };
@@ -2591,6 +2647,7 @@ function initProjectsPageFilters() {
     'Packet Forensics': ['all', 'security', 'overlap'],
     'DFIR': ['all', 'security'],
     'OSINT': ['all', 'security'],
+    'Malware Analysis': ['all', 'security'],
     'Heuristic Search (GA)': ['all', 'overlap'],
     'Adversarial AI': ['all', 'overlap']
   };
@@ -2625,6 +2682,7 @@ function initProjectsPageFilters() {
     'splunk-siem-lab': 'soc log monitoring ssh brute force nikto alert dashboard spl',
     'dos-attack-simulation': 'denial service syn udp icmp flood slowloris traffic analysis',
     'autopsy-disk-investigation': 'disk image evidence chain custody deleted file carving hex',
+    'malware-analysis': 'binary analysis malware analysis static dynamic runtime pe32 sha256 labmarker',
     'osint-missing-person': 'geolocation exif social media investigation entity resolution'
   };
 

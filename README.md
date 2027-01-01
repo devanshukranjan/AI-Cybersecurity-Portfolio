@@ -31,6 +31,8 @@ AI-Cybersecurity-Portfolio/
 ├── projects.html                # Complete Systems Matrix & Two-Tier Filter Grid
 ├── style.css                    # Cyber-Tech Command Center Design System (Vanilla CSS)
 ├── script.js                    # Dynamic Spectrum Controller & Case Study System
+├── malware-analysis/            # Static and dynamic lab record and benign demo
+├── osint/                       # Geolocation and entity resolution lab
 ├── work-experience/             # Master Career Records & Technical Dossiers
 │   └── kas-global-commerce-master-record.md
 ├── favicon.svg                  # Custom Vector Tech Icon
@@ -49,10 +51,12 @@ AI-Cybersecurity-Portfolio/
 
 ## ⚡ Featured Projects & Systems
 
+**Programming and AI Automation:** Python, Bash, SQL, Git, FastAPI, LangGraph, Gemini, Codex CLI, Claude Code (CLI), Antigravity, scikit-learn and PyTorch.
+
 ### 1. The Intersection (Core Edge)
-* **Privacy-Preserving Federated Sequential Recommendation (M.Tech Dissertation):** Formulated **LDP-SeqMask** and a calibrated Laplace perturbation mechanism with **View-based Contrastive Learning (View-CL)** to prevent trajectory leakage in sequential recommendation.
-* **Autonomous AI-Based Threat Detection & Threat Elimination Engine (Hermes):** Dual-tier intrusion detection and autonomous quarantine engine trained on **200,043 network records** (UGRansome2024 + UNSW-NB15). Fuses **Tab2Image 2D CNN spatial matrices** (96.9% acc) with an unsupervised **Deep Autoencoder zero-day override** (MSE threshold 0.05) and a live **Tkinter SOC console** with automated firewall quarantine.
-* **GA-Optimized Bot-IoT IDS:** Genetic Algorithm feature selection reducing Bot-IoT network features from 43 to 22 (48.8%) before XGBoost multiclass evaluation; see the linked project for the detailed method.
+* **Privacy-Preserving Federated Sequential Recommendation (M.Tech Dissertation, Aug 2025–May 2026):** Formulated **LDP-SeqMask** and a calibrated Laplace perturbation mechanism with **View-based Contrastive Learning (View-CL)** to prevent trajectory leakage in sequential recommendation.
+* **[Hermes: AI-Based Threat Detection](ai-intrusion-detection/hermes-ids/) (May–Jun 2025):** Dual-tier intrusion detection and autonomous quarantine engine trained on **200,043 network records** (UGRansome2024 + UNSW-NB15). Fuses **Tab2Image 2D CNN spatial matrices** (96.9% acc) with an unsupervised **Deep Autoencoder zero-day override** (MSE threshold 0.05) and a live **Tkinter SOC console** with automated firewall quarantine.
+* **[GA-Optimized Bot-IoT IDS](ai-intrusion-detection/bot-iot-ga-ids/) (Mar–Apr 2025):** Genetic Algorithm feature selection reducing Bot-IoT network features from 43 to 22 (48.8%) before XGBoost multiclass evaluation; see the linked project for the detailed method.
 
 ### 2. Applied AI & Production Systems (KAS Global Commerce / MSC IQ)
 
@@ -116,15 +120,19 @@ flowchart TB
 The RCA playbook and architecture notes dated September/October 2026 describe historical development stages. The project owner confirms that the final implementation contains **30 completed diagnostics**, using Python evidence retrieval with read-only PostgreSQL table access followed by AI-based root-cause analysis. Public case studies present a conceptual architecture, not sensitive production topology or source code.
 
 ### 3. Cybersecurity Operations & Forensics Labs
-* **Splunk SIEM Enterprise SOC Lab:** 3-VM virtual SOC environment with Kali Linux attacker (Hydra brute-force, Nikto scans) and Ubuntu target forwarding logs to Splunk Enterprise via Universal Forwarder.
-* **DoS Attack Simulation & Packet Forensics:** 6 attack flood vectors on Metasploitable 2 with Wireshark PCAP deep-dive protocol analysis.
-* **Digital Forensic Investigation & File Recovery:** FTK Imager evidence acquisition (.dd), hash verification (MD5/SHA1), Autopsy timeline analysis, and hex signature file carving.
+| Security lab | Period | Work |
+| --- | --- | --- |
+| [OSINT: Missing Person Geolocation](osint/missing-person-geolocation/) | Jun–Jul 2026 | Correlated photo metadata, landmarks and public event records in a TryHackMe challenge. |
+| [Splunk SIEM](siem-investigations/splunk-siem-lab/) | Apr–May 2026 | Built SPL searches, alerts and dashboards for SSH failures and HTTP scan activity in a three-VM lab. |
+| [Malware Analysis: Static Inspection and Runtime Behavior](malware-analysis/static-dynamic-binary-analysis/) | Jul–Aug 2025 | Compared file characteristics with runtime behavior in a virtual lab. A separate 2027 demonstration uses a benign Windows program. |
+| [Network Forensics](network-analysis/dos-attack-simulation/) | Jan–Feb 2025 | Compared six simulated DoS scenarios in Wireshark. |
+| Digital Forensics: [FTK Imager](digital-forensics/ftk-file-recovery/) and [Autopsy](digital-forensics/autopsy-disk-investigation/) | Jan–Feb 2025 | Acquired disk images, checked hashes and recovered deleted files. |
 
 ---
 
 ## Navigation compatibility and architecture sources
 
-The portfolio has **11 unique projects**, **6 featured**. Discipline filters include 7 AI/overlap, 8 security/overlap and 4 overlap projects. The marketplace platform has one card per page and one canonical case-study entry. Its legacy anchors (`#proj-scraper-engine`, `#proj-vector-taxonomy`, `#proj-text-image-insights`, `#proj-common-api`) point inside the combined card. Legacy JavaScript keys (`scraping-engine`, `category-mapper`, `text-image-insights`, `chatbot-rag`) open the canonical modal, including when used as URL fragments.
+The portfolio has **12 unique projects**, **6 featured**. Discipline filters include 7 AI/overlap, 9 security/overlap and 4 overlap projects. The marketplace platform has one card per page and one canonical case-study entry. Its legacy anchors (`#proj-scraper-engine`, `#proj-vector-taxonomy`, `#proj-text-image-insights`, `#proj-common-api`) point inside the combined card. Legacy JavaScript keys (`scraping-engine`, `category-mapper`, `text-image-insights`, `chatbot-rag`) open the canonical modal, including when used as URL fragments.
 
 These updates use GitHub `main` commit `ba795d9` as their base. The homepage preserves the sticky split showcase and displays **four highlights**, with **RCA first** and the marketplace platform **second**. The archive retains its sticky search/filter explorer, typo-tolerant search, and light/dark themes; case studies retain the redesigned metric HUD, pipeline, evidence gallery, and dossier. The primary resume PDFs retain GitHub's two-page format, with the experience content updated in place; the supplied LaTeX files remain optional compact resume variants.
 

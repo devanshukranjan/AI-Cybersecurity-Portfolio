@@ -65,13 +65,13 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   for (const file of ['index.html', 'projects.html']) {
     await navigate(file);
-    assert.equal(await visible(), file === 'index.html' ? 4 : 11);
+    assert.equal(await visible(), file === 'index.html' ? 4 : 12);
     if (file === 'index.html') {
       const highlights = await evaluate(`[...document.querySelectorAll('#homepageCardsGrid .project-card')].filter(c => getComputedStyle(c).display !== 'none').map(c => c.dataset.project)`);
       assert.equal(highlights[0], 'rca-engine', 'RCA is the first highlighted project');
       assert.equal(highlights[1], canonical, 'Marketplace platform is the second highlighted project');
     }
-    for (const [mode, count] of (file === 'index.html' ? [] : [['ai', 7], ['security', 8], ['overlap', 4], ['all', 11]])) {
+    for (const [mode, count] of (file === 'index.html' ? [] : [['ai', 7], ['security', 9], ['overlap', 4], ['all', 12]])) {
       const selector = file === 'index.html' ? `.mode-tab[data-mode="${mode}"]` : `.filter-section-tab[data-section="${mode}"]`;
       // Homepage has no All mode tab; archive exercises the all-project state.
       if (mode === 'all' && file === 'index.html') continue;
@@ -127,13 +127,21 @@ try {
     }
     console.log(`PASS ${file}: filters, legacy links, modals, keyboard, gallery, responsive diagrams`);
   }
+  await navigate('projects.html?section=security&tags=Malware%20Analysis');
+  assert.equal(await visible(), 1);
+  assert.equal(await evaluate("document.querySelector('#proj-malware-analysis .project-period').textContent"), 'Jul – Aug 2025');
+  await evaluate("document.querySelector('#proj-malware-analysis .inspect-spec-btn').click()");
+  assert.equal(await modalOpen(), true);
+  assert.equal(await evaluate("document.querySelectorAll('#caseStudyGallery img').length"), 2);
+  assert.match(await evaluate("document.getElementById('caseStudySummary').textContent"), /benign demonstration/);
+  await press('Escape');
   await navigate('projects.html?section=ai&tags=Distributed%20Systems');
   assert.equal(await visible(), 1);
   assert.ok((await evaluate('location.search')).includes('Distributed'));
   await evaluate(`document.querySelector('[data-tag="LangGraph"]').click()`);
   assert.equal(await visible(), 3, 'OR tag filtering');
   await evaluate(`document.getElementById('clearFiltersBtn').click()`);
-  assert.equal(await visible(), 11);
+  assert.equal(await visible(), 12);
   for (const query of ['zyte', 'taxonomy', 'category mapper', 'gemini', 'langgrpah']) {
     await navigate('projects.html?q=' + encodeURIComponent(query));
     const expected = query === 'langgrpah' ? 'rca-engine' : canonical;

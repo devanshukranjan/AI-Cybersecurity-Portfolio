@@ -1,5 +1,7 @@
 # DoS Attack Simulation & Traffic Analysis on Metasploitable 2
 
+**Project period:** January–February 2025
+
 ## Category
 
 Network analysis / Threat detection

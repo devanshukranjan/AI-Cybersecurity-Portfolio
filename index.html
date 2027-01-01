@@ -45,7 +45,7 @@
         <ul class="nav-links">
           <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#projects" class="nav-link">Featured</a></li>
-          <li><a href="projects.html" class="nav-link">All Projects (11)</a></li>
+          <li><a href="projects.html" class="nav-link">All Projects (12)</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#credentials" class="nav-link">Credentials</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -861,6 +861,9 @@
                 OSINT &bull; Geospatial Recon
               </span>
               <div class="project-links">
+                <a href="https://github.com/devanshukranjan/AI-Cybersecurity-Portfolio/tree/main/osint/missing-person-geolocation" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="OSINT lab on GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
                 <a href="https://tryhackme.com/room/missingperson" target="_blank" rel="noopener noreferrer" class="project-icon-link" title="TryHackMe Room">
                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -897,6 +900,40 @@
               <span class="tech-tag">TryHackMe</span>
             </div>
           </article>
+
+          <!-- Malware analysis lab -->
+          <article class="project-card" id="proj-malware-analysis" data-featured="false" data-category="security" data-project="malware-analysis" data-tags="Malware Analysis,DFIR">
+            <div class="provenance-badge badge-personal">
+              <i class="fa-solid fa-flask"></i> Virtual Lab &bull; Binary Analysis
+            </div>
+            <div class="project-card-header">
+              <span class="project-type-badge badge-security"><i class="fa-solid fa-microscope"></i> Malware Analysis</span>
+              <div class="project-links">
+                <a href="https://github.com/devanshukranjan/AI-Cybersecurity-Portfolio/tree/main/malware-analysis/static-dynamic-binary-analysis" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="Malware analysis on GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <button class="project-icon-link inspect-spec-btn" data-project="malware-analysis" aria-label="View malware analysis case study">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+            <h3 class="project-title">Malware Analysis: Static Inspection and Runtime Behavior</h3>
+            <p class="project-desc">Compared a sample’s file characteristics with its behavior in a virtual lab. A separate benign demonstration shows how to test a hypothesis from an embedded string.</p>
+            <div class="blueprint-box">
+              <div class="blueprint-badge"><i class="fa-solid fa-flask"></i> BENIGN DEMO &bull; LabMarker.exe</div>
+              <div class="blueprint-flow"><code>Inspect file</code> &rarr; <code>Compare two runs</code> &rarr; <code>Check file changes</code></div>
+            </div>
+            <ul class="project-highlights">
+              <li>The same executable contained <strong>marker.txt</strong> in both runs. Only one run created the file.</li>
+              <li>The screenshots document the benign example, not the original malware sample.</li>
+            </ul>
+            <div class="tech-stack">
+              <span class="tech-tag">Static Analysis</span>
+              <span class="tech-tag">Dynamic Analysis</span>
+              <span class="tech-tag">PE32</span>
+              <span class="tech-tag">SHA-256</span>
+            </div>
+          </article>
         </div>
 
         <!-- Prominent View All Projects CTA Banner -->
@@ -908,12 +945,12 @@
             <div class="archive-banner-text">
               <h3 class="archive-banner-title">Explore the Complete Engineering Archive</h3>
               <p class="archive-banner-desc">
-                Browse all 11 production systems, adversarial SOC labs, and academic dissertations with two-level filtering (disciplines + multiselect capability tags like LangGraph, pgvector, Computer Vision, SIEM SPL, DFIR, OSINT) and shareable URL state.
+                Explore 12 projects, from production AI systems to OSINT investigations and malware analysis. Filter by discipline or skill and share a link to the results.
               </p>
             </div>
           </div>
           <a href="projects.html" class="btn btn-primary btn-archive-cta">
-            <span>View all projects (11 systems)</span>
+            <span>View all projects (12 systems)</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -969,6 +1006,12 @@
                   <span class="skill-desc">Multimodal Ingestion &bull; Structured Outputs</span>
                 </div>
               </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name">AI Coding &amp; Automation</span>
+                  <span class="skill-desc">Codex CLI &bull; Claude Code (CLI) &bull; Antigravity</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1004,8 +1047,14 @@
               </div>
               <div class="skill-item">
                 <div class="skill-item-info">
-                  <span class="skill-name">OSINT &amp; Intelligence Tradecraft</span>
+                  <a class="skill-name" href="projects.html#proj-osint-missing-person">OSINT &amp; Intelligence Tradecraft ↗</a>
                   <span class="skill-desc">GEOINT &bull; EXIF Forensics &bull; SOCMINT &bull; Link Analysis</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <a class="skill-name" href="projects.html#proj-malware-analysis">Malware Analysis ↗</a>
+                  <span class="skill-desc">Static Inspection &bull; Runtime Behavior</span>
                 </div>
               </div>
             </div>
@@ -1038,7 +1087,13 @@
               <div class="skill-item">
                 <div class="skill-item-info">
                   <span class="skill-name">Languages &amp; DevOps</span>
-                  <span class="skill-desc">Python &bull; C++ &bull; SQL &bull; Docker &bull; Git &bull; Linux</span>
+                  <span class="skill-desc">Python &bull; Bash &bull; C++ &bull; SQL &bull; Docker &bull; Git &bull; Linux</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name">Machine Learning</span>
+                  <span class="skill-desc">scikit-learn &bull; PyTorch</span>
                 </div>
               </div>
             </div>

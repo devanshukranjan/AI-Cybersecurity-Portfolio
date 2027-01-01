@@ -1,5 +1,7 @@
 # IoT Intrusion Detection System using Genetic Algorithm Feature Selection on Bot-IoT Dataset
 
+**Project period:** March–April 2025
+
 Evolved smarter security: this project reduces a 43-feature Bot-IoT intrusion-detection problem to 22 selected features using a custom Genetic Algorithm, then trains an XGBoost classifier that reaches perfect classification on the saved test run.
 
 ## Headline Result
